@@ -19,6 +19,7 @@
 #define __itkDiffeomorphicDemonsRegistrationWithMaskFilter_txx
 
 #include "itkDiffeomorphicDemonsRegistrationWithMaskFilter.h"
+#include <cmath>
 #include "itkSmoothingRecursiveGaussianImageFilter.h"
 
 namespace itk
@@ -395,12 +396,12 @@ TDeformationField>
         if ( imposedMaxUpStep > 0.0 )
         {
             // max(norm(Phi))/2^N <= 0.25*pixelspacing
-            const double numiterfloat = 2.0 + vcl_log(imposedMaxUpStep)
+            const double numiterfloat = 2.0 + std::log(imposedMaxUpStep)
                     / vnl_math::ln2;
             unsigned int numiter = 0;
             if ( numiterfloat > 0.0 )
             {
-                numiter = static_cast<unsigned int>( vcl_ceil(numiterfloat) );
+                numiter = static_cast<unsigned int>( std::ceil(numiterfloat) );
             }
 
             m_Exponentiator->AutomaticNumberOfIterationsOff();

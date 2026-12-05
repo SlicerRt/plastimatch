@@ -1,6 +1,7 @@
 #ifndef __itkMultiResolutionLogDomainDeformableRegistration_txx
 #define __itkMultiResolutionLogDomainDeformableRegistration_txx
 #include "itkMultiResolutionLogDomainDeformableRegistration.h"
+#include <algorithm>
 
 #include "itkRecursiveGaussianImageFilter.h"
 #include "itkRecursiveMultiResolutionPyramidImageFilter.h"
@@ -264,10 +265,10 @@ MultiResolutionLogDomainDeformableRegistration<TFixedImage, TMovingImage, TField
   m_CurrentLevel = 0;
   m_StopRegistrationFlag = false;
 
-  unsigned int movingLevel = vnl_math_min( (int) m_CurrentLevel,
+  unsigned int movingLevel = std::min( (int) m_CurrentLevel,
                                            (int) m_MovingImagePyramid->GetNumberOfLevels() );
 
-  unsigned int fixedLevel = vnl_math_min( (int) m_CurrentLevel,
+  unsigned int fixedLevel = std::min( (int) m_CurrentLevel,
                                           (int) m_FixedImagePyramid->GetNumberOfLevels() );
 
   VelocityFieldPointer tempField = NULL;
@@ -392,9 +393,9 @@ MultiResolutionLogDomainDeformableRegistration<TFixedImage, TMovingImage, TField
 
     // Increment level counter.
     m_CurrentLevel++;
-    movingLevel = vnl_math_min( (int) m_CurrentLevel,
+    movingLevel = std::min( (int) m_CurrentLevel,
                                 (int) m_MovingImagePyramid->GetNumberOfLevels() );
-    fixedLevel = vnl_math_min( (int) m_CurrentLevel,
+    fixedLevel = std::min( (int) m_CurrentLevel,
                                (int) m_FixedImagePyramid->GetNumberOfLevels() );
 
     // Invoke an iteration event.

@@ -2,6 +2,7 @@
 #define __vnl_sd_matrix_tools_txx
 
 #include "vnl_sd_matrix_tools.h"
+#include <cmath>
 
 #include <exception>
 #include <vnl/vnl_math.h>
@@ -124,7 +125,7 @@ GetSquareRoot(const vnl_matrix<T> & m,
     {
     //std::cout << "niter=" << niter << ", energy=" << energy << "." << std::endl;
 
-    const T gamma = vcl_pow(vcl_abs(vnl_determinant(Mk)), -1.0/(2.0*n));
+    const T gamma = std::pow(std::abs(vnl_determinant(Mk)), -1.0/(2.0*n));
     const T gamma2 = gamma*gamma;
     invMk = GetInverse(Mk);
 
@@ -269,7 +270,7 @@ GetExponential(const vnl_matrix<T> & m,
 
   if(norm > 1)
     {
-    k = 1 + static_cast<int>( vcl_ceil( vcl_log(norm)/vnl_math::ln2 ) );
+    k = 1 + static_cast<int>( std::ceil( std::log(norm)/vnl_math::ln2 ) );
     }
   else if(norm >0.5)
     {
@@ -353,7 +354,7 @@ GetLogEuclideanBarycenter(const std::vector<vnl_matrix<T> > & matrices,
     sum += weights[i];
     }
 
-  if(vcl_abs(sum-1.0)>0.000000000001)
+  if(std::abs(sum-1.0)>0.000000000001)
     {
     std::cerr << std::endl << "Error: sum of weights is not equal to 1 but to "
               << sum << std::endl;
@@ -438,7 +439,7 @@ GetArithmeticBarycenter(const std::vector<vnl_matrix<T> > & matrices,
     sum += weights[i];
     }
 
-  if(vcl_abs(sum-1.0)>0.000000000001)
+  if(std::abs(sum-1.0)>0.000000000001)
     {
     std::cerr << std::endl << "Error: sum of weights is not equal to 1 but to "
               << sum << std::endl;

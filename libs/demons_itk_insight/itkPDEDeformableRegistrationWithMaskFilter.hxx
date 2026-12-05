@@ -18,6 +18,7 @@
 #define __itkPDEDeformableRegistrationWithMaskFilter_txx
 
 #include "itkPDEDeformableRegistrationWithMaskFilter.h"
+#include "itkMath.h"
 
 // #include "itkExceptionObject.h"
 #include "itkMacro.h"
@@ -30,7 +31,7 @@
 
 #include "vnl/vnl_math.h"
 #if ITK_VERSION_MAJOR >= 5
-#include "vcl_legacy_aliases.h"
+#include <cmath>
 #endif
 
 namespace itk {
@@ -455,7 +456,7 @@ PDEDeformableRegistrationWithMaskFilter<TFixedImage,TMovingImage,TDeformationFie
     {
     // smooth along this dimension
     oper->SetDirection( j );
-    double variance = vnl_math_sqr( m_StandardDeviations[j] );
+    double variance = itk::Math::sqr( m_StandardDeviations[j] );
     oper->SetVariance( variance );
     oper->SetMaximumError( m_MaximumError );
     oper->SetMaximumKernelWidth( m_MaximumKernelWidth );
@@ -510,8 +511,8 @@ PDEDeformableRegistrationWithMaskFilter<TFixedImage,TMovingImage,TDeformationFie
     {
     // smooth along this dimension
     opers[j].SetDirection( j );
-    double variance = vnl_math_sqr( this->GetUpdateFieldStandardDeviations()[j] );
-    //double variance = vnl_math_sqr( 1.0 );
+    double variance = itk::Math::sqr( this->GetUpdateFieldStandardDeviations()[j] );
+    //double variance = itk::Math::sqr( 1.0 );
     opers[j].SetVariance( variance );
     opers[j].SetMaximumError( this->GetMaximumError() );
     opers[j].SetMaximumKernelWidth( this->GetMaximumKernelWidth() );
