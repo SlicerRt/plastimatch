@@ -2,6 +2,7 @@
 #define __itkLogDomainDeformableRegistrationFilter_txx
 
 #include "itkLogDomainDeformableRegistrationFilter.h"
+#include "itkMath.h"
 
 #include "itkExceptionObject.h"
 #include "itkImageRegionIterator.h"
@@ -482,7 +483,7 @@ LogDomainDeformableRegistrationFilter<TFixedImage, TMovingImage, TField>
     {
     // smooth along this dimension
     oper->SetDirection( j );
-    double variance = vnl_math_sqr( standardDeviations[j] );
+    double variance = itk::Math::sqr( standardDeviations[j] );
     oper->SetVariance( variance );
     oper->SetMaximumError( m_MaximumError );
     oper->SetMaximumKernelWidth( m_MaximumKernelWidth );

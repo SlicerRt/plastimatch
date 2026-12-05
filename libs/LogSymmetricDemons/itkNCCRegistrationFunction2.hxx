@@ -2,6 +2,7 @@
 #define __itkNCCRegistrationFunction2_txx
 
 #include "itkNCCRegistrationFunction2.h"
+#include <cmath>
 #include "itkExceptionObject.h"
 #include "vnl/vnl_math.h"
 
@@ -216,7 +217,7 @@ NCCRegistrationFunction2<TFixedImage, TMovingImage, TDeformationField>
   PixelType update;
   update.Fill(0.0);
   double       updatenorm = 0.0;
-  const double denom = vcl_sqrt(sff * smm );
+  const double denom = std::sqrt(sff * smm );
   if( denom >= m_DenominatorThreshold )
     {
     const double factor = 1.0 / denom;
@@ -225,7 +226,7 @@ NCCRegistrationFunction2<TFixedImage, TMovingImage, TDeformationField>
       update[i] = factor * ( derivativeF[i] - (sfm / smm) * derivativeM[i]);
       updatenorm += (update[i] * update[i]);
       }
-    updatenorm = vcl_sqrt(updatenorm);
+    updatenorm = std::sqrt(updatenorm);
     m_MetricTotal += sfm * factor;
     this->m_Energy += sfm * factor;
     }

@@ -19,6 +19,7 @@
 #define __itkFastSymmetricForcesDemonsRegistrationWithMaskFilter_txx
 
 #include "itkFastSymmetricForcesDemonsRegistrationWithMaskFilter.h"
+#include <cmath>
 
 namespace itk {
 
@@ -255,7 +256,7 @@ TDeformationField>
     }
 
   // use time step if necessary
-  if ( vcl_fabs(dt - 1.0)>1.0e-4 )
+  if ( std::fabs(dt - 1.0)>1.0e-4 )
     {
     itkDebugMacro( "Using timestep: " << dt );
     m_Multiplier->SetConstant( dt );
